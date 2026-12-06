@@ -1,0 +1,32 @@
+{
+  "servers": {
+    "github-readonly": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/readonly",
+      "headers": {
+        "X-MCP-Toolsets": "repos,issues,pull_requests"
+      }
+    },
+    "corp-platform-ops-local": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${workspaceFolder}/mcp_server.py",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "INTERNAL_API_BASE_URL": "http://127.0.0.1:8000",
+        "INTERNAL_API_TOKEN": "${input:corp_api_token}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "corp_api_token",
+      "description": "Token Bearer da API Interna Corporativa (Read-Only)",
+      "password": true
+    }
+  ]
+}
